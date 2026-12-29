@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ウィジェットの入れ方｜日本の電気の川</title><link rel="apple-touch-icon" href="/icon-180.png"><link rel="icon" href="/icon-192.png">
+<style>*{box-sizing:border-box}body{margin:0;background:#081428;color:#EAF1F8;font:16px/1.75 system-ui,-apple-system,"Hiragino Sans","Yu Gothic UI",sans-serif}main{max-width:560px;margin:auto;padding:28px 20px 48px}h1{font-size:22px;line-height:1.4;margin:0 0 6px}p{margin:0 0 16px;color:#B9C8DA}ol{padding-left:1.4em;margin:20px 0}li{margin:0 0 14px}button{width:100%;min-height:52px;border:0;border-radius:10px;background:#EAF1F8;color:#0B1830;font:700 17px/1 inherit;font-family:inherit;cursor:pointer}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #FFB81F;outline-offset:3px}a{color:#8FC1FF}textarea{width:100%;height:120px;margin-top:12px;background:#0F203C;color:#B9C8DA;border:1px solid #35507C;border-radius:8px;padding:10px;font:12px/1.5 ui-monospace,Consolas,monospace}small{color:#A3B4C8;font-size:13px}</style></head>
+<body><main><h1>iPhone のホーム画面に置くウィジェット</h1><p>無料アプリ「Scriptable」で動きます。</p>
+<button id="copy" type="button" disabled>読みこみ中</button><textarea id="code" readonly aria-label="ウィジェットのコード"></textarea>
+<ol><li>App Store で「Scriptable」を入れる</li><li>上のボタンでコードをコピーする</li><li>Scriptable を開き、右上の「＋」を押して貼り付ける。上の名前を「電気の川」に変える</li><li>右下の再生ボタンを押し、地図が出れば成功。「Done」で閉じる</li><li>ホーム画面を長押しし、ウィジェットの追加から Scriptable を選んで、好きな大きさを置く</li><li>置いたウィジェットを長押しして編集を開き、「Script」で「電気の川」を選ぶ</li></ol>
+<p>押すと <a href="/">日本の電気の川</a> が開きます。更新の間隔は iPhone が決めるので、表示が遅れることがあります。</p>
+<small>出典：電力広域的運営推進機関「系統情報サービス」。データを加工して作成（個人制作・非公式）。地図 Natural Earth</small></main>
+<script>const b=document.querySelector('#copy'),c=document.querySelector('#code');fetch('/widget.js',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{c.value=t;b.disabled=false;b.textContent='コードをコピー'}).catch(()=>b.textContent='読みこめませんでした。開き直してください');
+b.onclick=async()=>{try{await navigator.clipboard.writeText(c.value)}catch{c.focus();c.setSelectionRange(0,c.value.length);if(!document.execCommand('copy')){b.textContent='下の文字を全部選んでコピーしてください';return}}b.textContent='コピーしました';setTimeout(()=>b.textContent='コードをコピー',2500)}</script></body></html>
