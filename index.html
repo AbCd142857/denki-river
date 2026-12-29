@@ -162,7 +162,7 @@ const st={h:clamp(+(Q.get('t')||0),0,23.99),play:!Q.has('pause')&&!matchMedia('(
 
 /* ---------- 画面の文字と操作 ---------- */
 const ymd=DAY.day.split('-').map(Number),late=LIVE&&Date.now()-(Date.parse(DAY.day+'T00:00:00+09:00')+END*36e5)>3*36e5;
-if(LIVE&&CALM&&!Q.has('t'))st.h=END;
+if(LIVE&&!Q.has('t')){st.h=END;st.play=false} // 開いたら今の流れ。▶で0時から
 $('#date').textContent=LIVE?`${ymd[1]}月${ymd[2]}日 ${END===24?'24:00':String(Math.floor(END)).padStart(2,'0')+':'+String(Math.round(END%1*60)).padStart(2,'0')} まで${late&&END<24?'・更新遅れ':'の実績'}`:'2025年4月29日（祝）の実績';
 $('#legend').innerHTML=SRC.map(([n,c],i)=>`<button type="button" data-i="${i}"><i style="background:${c}"></i>${n}</button>`).join('')+'<p class="pc">押すと、その発電だけ光る<br>湖の大きさは発電の量<br>線の太さは流れる電気の量</p><p class="sp">押すとその発電だけ光る。丸は発電の量、線は流れる量</p>';
 if(PUB)$('#legend').querySelectorAll('p').forEach((p,i)=>p.innerHTML=i?(LIVE?'丸は出入りの合計、数字は差し引き。点線はデータなし':'丸は出入りの合計、数字は差し引き。線は流れる量'):'押すと、その電気だけ光る<br>丸の大きさは出入りの合計<br>数字は受け取りと送り出しの差<br>線の太さは流れる電気の量'+(LIVE?'<br>点線は1本ごとのデータなし':''));

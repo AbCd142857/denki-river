@@ -1,8 +1,11 @@
-# 1時間に1回、OCCTO から今日の実績を取り、data ブランチの live.json を入れかえる（履歴はためない）
+# 1時間に1回ほど、OCCTO から今日の実績を取り、data ブランチの live.json を入れかえる（履歴はためない）
 name: update
 on:
   schedule:
-    - cron: '7 * * * *'
+    # GitHub の予定実行は飛ばされることがあるので4回きっかけを作り、前の取得から45分以内なら何もしない
+    - cron: '7,22,37,52 * * * *'
+  push:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: write
@@ -12,12 +15,25 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      - id: age
+        name: 前の取得からの時間を見る
+        env:
+          URL: https://raw.githubusercontent.com/${{ github.repository }}/data/live.json
+        run: |
+          at=$(curl -sf "$URL" | jq -r '.fetched // empty' || true)
+          min=$(( ( $(date +%s) - $(date -d "${at:-1970-01-01}" +%s) ) / 60 ))
+          echo "前の取得から ${min} 分"
+          if [ "$min" -ge 45 ] || [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then echo go=1 >> "$GITHUB_OUTPUT"; fi
       - uses: actions/checkout@v4
+        if: steps.age.outputs.go
       - uses: actions/setup-node@v4
+        if: steps.age.outputs.go
         with:
           node-version: 22
       - run: node tools/live.mjs live.json
+        if: steps.age.outputs.go
       - name: data ブランチへ置く
+        if: steps.age.outputs.go
         run: |
           mkdir out && cp live.json out/ && cd out
           git init -q -b data
