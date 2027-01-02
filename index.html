@@ -100,7 +100,7 @@ body.sim::after{content:"";position:fixed;inset:6px;border:2px dashed #EAF1F8B0;
  <div id="legend"></div>
  <div id="panel" hidden></div>
 </section>
-<div id="bar"><button id="play" type="button">止める</button><button id="evs" type="button" aria-pressed="false">できごと</button><button id="whatif" type="button" hidden>もしも</button><a id="mode" href="?day=2025">2025/4/29</a><div id="track"><div id="marks" aria-hidden="true"></div><input id="time" type="range" min="0" max="1435" step="5" value="0" aria-label="時刻"></div></div>
+<div id="bar"><button id="play" type="button">止める</button><button id="evs" type="button" aria-pressed="false">できごと</button><button id="whatif" type="button" hidden>もしも</button><a id="mode" href="?" hidden>読み直す</a><div id="track"><div id="marks" aria-hidden="true"></div><input id="time" type="range" min="0" max="1435" step="5" value="0" aria-label="時刻"></div></div>
 <footer>出典：電力広域的運営推進機関「系統情報サービス」。データを加工して作成（個人制作・非公式）。地図 Natural Earth</footer>
 <p id="err" hidden>この端末では水の表示（WebGL2）が使えません。別のブラウザで開いてください。</p>
 
@@ -359,8 +359,8 @@ let last=0;function loop(n){const dt=Math.min(.05,(n-last)/1000||0);last=n;if(st
 if(Q.has('ev'))openEv(+Q.get('ev'));if(Q.has('list')){st.list=true;panelKey='';ui()}
 if(Q.has('still')){step(+Q.get('still')||.01,true);render()}else requestAnimationFrame(loop);
 window.__app={setSim,setWi:v=>{st.wi=v;panelKey='';ui()},EV,openEv,closeEv,ui,st,flow,gen,step,render,err:()=>gl.getError()};
-</script><script>(async()=>{const q=new URLSearchParams(location.search),m=document.querySelector('#mode'),old=q.get('day')==='2025';let bad=false;
-if(!old)try{const j=window.LIVE_EMBED||await(await fetch("https://raw.githubusercontent.com/AbCd142857/denki-river/data/live.json",{cache:'no-cache',signal:AbortSignal.timeout(8000)})).json();if(!j.live||j.lines?.length!==10||!(j.lines[0].flow.length>=12))throw 0;window.DAY=j}catch{bad=true}
-if(old||bad){m.href='?';m.textContent='今日'}if(bad)document.querySelector('footer').prepend('今日のデータを読めなかったので、2025年4月29日の記録を表示しています。');
+</script><script>(async()=>{let bad=false;
+try{const j=window.LIVE_EMBED||await(await fetch("https://raw.githubusercontent.com/AbCd142857/denki-river/data/live.json",{cache:'no-cache',signal:AbortSignal.timeout(8000)})).json();if(!j.live||j.lines?.length!==10||!(j.lines[0].flow.length>=12))throw 0;window.DAY=j}catch{bad=true}
+if(bad)document.querySelector('#mode').hidden=false;if(bad)document.querySelector('footer').prepend('今日のデータを読めなかったので、2025年4月29日の記録を表示しています。');
 for(const id of['ev-src','app-src']){const s=document.createElement('script');s.textContent=document.getElementById(id).textContent;document.body.append(s)}
-const t0=Date.now();if(!old)document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-t0>12e5)location.reload()})})()</script></body></html>
+const t0=Date.now();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-t0>12e5)location.reload()})})()</script></body></html>
